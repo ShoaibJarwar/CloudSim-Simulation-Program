@@ -49,8 +49,8 @@ public class App {
         // 4. Create Datacenter with two Hosts
         List<Host> hostList = List.of(host1, host2);
         // Enable CPU utilization monitoring for Hosts
-        host1.enableUtilizationStats();
-        host2.enableUtilizationStats();
+        // host1.enableUtilizationStats();
+        // host2.enableUtilizationStats();
 
         Datacenter datacenter = new DatacenterSimple(
                 simulation, hostList
@@ -101,33 +101,8 @@ public class App {
         // 10. Start simulation
         simulation.start();
 
-        // Display Host CPU Utilization Statistics
-        System.out.println("\n========== HOST CPU UTILIZATION ==========");
 
-        System.out.printf(
-                "Host 1 CPU Utilization: %.2f%%%n",
-                host1.getCpuUtilizationStats().getMean() * 100
-        );
-
-        System.out.printf(
-                "Host 2 CPU Utilization: %.2f%%%n",
-                host2.getCpuUtilizationStats().getMean() * 100
-        );
-
-        System.out.println("==========================================");
-
-        // Display Host CPU Statistics Sample Counts
-        System.out.println("\n========== HOST CPU STATISTICS SAMPLES ==========");
-
-        System.out.println(
-                "Host 1 Samples: " + host1.getCpuUtilizationStats().count()
-        );
-
-        System.out.println(
-                "Host 2 Samples: " + host2.getCpuUtilizationStats().count()
-        );
-
-        System.out.println("=================================================");
+        
 
         // Display individual VM CPU Utilization Statistics
         System.out.println("\n========== VM CPU UTILIZATION ==========");
@@ -144,17 +119,7 @@ public class App {
         System.out.println("=========================================");
 
 
-        // Display VM CPU Statistics Sample Counts
-        System.out.println("\n========== VM CPU STATISTICS SAMPLES ==========");
-
-        for (Vm vm : vmList) {
-            System.out.println(
-                    "VM " + vm.getId() + " Samples: "
-                    + vm.getCpuUtilizationStats().count()
-            );
-        }
-
-        System.out.println("===============================================");
+       
 
         // 11. Display detailed Cloudlet results
         System.out.println("\n================ DETAILED CLOUDLET RESULTS ================");
