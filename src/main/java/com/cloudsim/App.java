@@ -101,6 +101,21 @@ public class App {
         // 10. Start simulation
         simulation.start();
 
+        // Display Host CPU Utilization Statistics
+        System.out.println("\n========== HOST CPU UTILIZATION ==========");
+
+        System.out.printf(
+                "Host 1 CPU Utilization: %.2f%%%n",
+                host1.getCpuUtilizationStats().getMean() * 100
+        );
+
+        System.out.printf(
+                "Host 2 CPU Utilization: %.2f%%%n",
+                host2.getCpuUtilizationStats().getMean() * 100
+        );
+
+        System.out.println("==========================================");
+
         // 11. Display detailed Cloudlet results
         System.out.println("\n================ DETAILED CLOUDLET RESULTS ================");
 
