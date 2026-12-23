@@ -101,7 +101,24 @@ public class App {
         // 10. Start simulation
         simulation.start();
 
+        // Display RAM Allocation Statistics
+        System.out.println("\n========== RAM ALLOCATION ==========");
 
+        long totalHostRam = hostList.size() * 8192L;
+        long totalVmRam = vmList.size() * 2048L;
+
+        double ramAllocationPercentage =
+                (double) totalVmRam / totalHostRam * 100;
+
+        System.out.println("Total Host RAM: " + totalHostRam + " MB");
+        System.out.println("Total VM RAM Allocated: " + totalVmRam + " MB");
+
+        System.out.printf(
+                "RAM Allocation Percentage: %.2f%%%n",
+                ramAllocationPercentage
+        );
+
+        System.out.println("====================================");
         
 
         // Display individual VM CPU Utilization Statistics
