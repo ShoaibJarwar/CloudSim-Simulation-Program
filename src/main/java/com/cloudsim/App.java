@@ -74,7 +74,7 @@ public class App {
         // 7. Submit VMs to Broker
         broker.submitVmList(vmList);
 
-        // 8. Create four Cloudlets
+        // 8. Create eight Cloudlets
         List<Cloudlet> cloudletList = new ArrayList<>();
 
         long[] lengths = {
