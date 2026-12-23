@@ -16,6 +16,7 @@ import org.cloudsimplus.vms.Vm;
 import org.cloudsimplus.vms.VmSimple;
 import org.cloudsimplus.cloudlets.Cloudlet;
 import org.cloudsimplus.cloudlets.CloudletSimple;
+import org.cloudsimplus.datacenters.DatacenterCharacteristicsSimple;
 
 public class App {
 
@@ -57,6 +58,16 @@ public class App {
         );
         // Set scheduling interval for resource utilization monitoring
         datacenter.setSchedulingInterval(1.0);
+
+        // Configure illustrative Datacenter pricing
+        datacenter.setCharacteristics(
+                new DatacenterCharacteristicsSimple(
+                        0.01,     // CPU cost per second ($)
+                        0.001,    // RAM cost per MB ($)
+                        0.0001,   // Storage cost per MB ($)
+                        0.00001   // Bandwidth cost per Mbps ($)
+                )
+        );
 
         // 5. Create Broker
         DatacenterBrokerSimple broker =
