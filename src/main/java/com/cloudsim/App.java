@@ -129,6 +129,50 @@ public class App {
                 "================================================================"
         );
 
+        // 12. Calculate Makespan
+        double firstStartTime = broker.getCloudletFinishedList()
+                .stream()
+                .mapToDouble(Cloudlet::getStartTime)
+                .min()
+                .orElse(0.0);
+
+        double lastFinishTime = broker.getCloudletFinishedList()
+                .stream()
+                .mapToDouble(Cloudlet::getFinishTime)
+                .max()
+                .orElse(0.0);
+
+        double makespan = lastFinishTime - firstStartTime;
+
+        System.out.printf(
+                "\nMakespan: %.2f seconds%n",
+                makespan
+        );
+
+        // 13. Calculate Throughput
+        double throughput = broker.getCloudletFinishedList().size() / makespan;
+
+        System.out.printf(
+                "Throughput: %.4f Cloudlets/second%n",
+                throughput
+        );
+
+        // 14. Calculate Average Execution Time
+        double totalExecutionTime = broker.getCloudletFinishedList()
+                .stream()
+                .mapToDouble(cloudlet ->
+                        cloudlet.getFinishTime() - cloudlet.getStartTime()
+                )
+                .sum();
+
+        double averageExecutionTime = totalExecutionTime /
+                broker.getCloudletFinishedList().size();
+
+        System.out.printf(
+                "Average Execution Time: %.2f seconds%n",
+                averageExecutionTime
+        );
+
         // 11. Display results
         System.out.println("\n========== SIMULATION RESULTS ==========");
 
