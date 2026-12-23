@@ -77,7 +77,10 @@ public class App {
         // 8. Create four Cloudlets
         List<Cloudlet> cloudletList = new ArrayList<>();
 
-        long[] lengths = {10000, 20000, 30000, 40000};
+        long[] lengths = {
+            10000, 20000, 30000, 40000,
+            15000, 25000, 35000, 45000
+        };
 
         for (long length : lengths) {
 
