@@ -48,6 +48,9 @@ public class App {
 
         // 4. Create Datacenter with two Hosts
         List<Host> hostList = List.of(host1, host2);
+        // Enable CPU utilization monitoring for Hosts
+        host1.enableUtilizationStats();
+        host2.enableUtilizationStats();
 
         Datacenter datacenter = new DatacenterSimple(
                 simulation, hostList
@@ -70,6 +73,7 @@ public class App {
             vm.setBw(1000);
             vm.setSize(10000);
 
+            vm.enableUtilizationStats();
             vmList.add(vm);
         }
 
@@ -186,7 +190,7 @@ public class App {
                 totalWorkload
         );
 
-        // 11. Display results
+        // Display results
         System.out.println("\n========== SIMULATION RESULTS ==========");
 
         System.out.println("Datacenters: 1");
