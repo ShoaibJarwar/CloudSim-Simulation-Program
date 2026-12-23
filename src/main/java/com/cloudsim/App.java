@@ -116,6 +116,19 @@ public class App {
 
         System.out.println("==========================================");
 
+        // Display Host CPU Statistics Sample Counts
+        System.out.println("\n========== HOST CPU STATISTICS SAMPLES ==========");
+
+        System.out.println(
+                "Host 1 Samples: " + host1.getCpuUtilizationStats().count()
+        );
+
+        System.out.println(
+                "Host 2 Samples: " + host2.getCpuUtilizationStats().count()
+        );
+
+        System.out.println("=================================================");
+
         // Display individual VM CPU Utilization Statistics
         System.out.println("\n========== VM CPU UTILIZATION ==========");
 
@@ -129,6 +142,19 @@ public class App {
         }
 
         System.out.println("=========================================");
+
+
+        // Display VM CPU Statistics Sample Counts
+        System.out.println("\n========== VM CPU STATISTICS SAMPLES ==========");
+
+        for (Vm vm : vmList) {
+            System.out.println(
+                    "VM " + vm.getId() + " Samples: "
+                    + vm.getCpuUtilizationStats().count()
+            );
+        }
+
+        System.out.println("===============================================");
 
         // 11. Display detailed Cloudlet results
         System.out.println("\n================ DETAILED CLOUDLET RESULTS ================");
