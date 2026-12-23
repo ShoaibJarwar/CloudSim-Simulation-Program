@@ -17,6 +17,7 @@ import org.cloudsimplus.vms.VmSimple;
 import org.cloudsimplus.cloudlets.Cloudlet;
 import org.cloudsimplus.cloudlets.CloudletSimple;
 import org.cloudsimplus.datacenters.DatacenterCharacteristicsSimple;
+import org.cloudsimplus.vms.VmCost;
 
 public class App {
 
@@ -111,6 +112,40 @@ public class App {
 
         // 10. Start simulation
         simulation.start();
+
+        // Display VM Cost Analysis
+        System.out.println("\n========== VM COST ANALYSIS ==========");
+
+        double totalSimulationCost = 0;
+
+        for (Vm vm : vmList) {
+
+            VmCost vmCost = new VmCost(vm);
+
+            System.out.printf(
+                    "VM %d | CPU: $%.4f | RAM: $%.4f | Storage: $%.4f | Bandwidth: $%.4f | Total: $%.4f%n",
+                    vm.getId(),
+                    vmCost.getProcessingCost(),
+                    vmCost.getMemoryCost(),
+                    vmCost.getStorageCost(),
+                    vmCost.getBwCost(),
+                    vmCost.getTotalCost()
+            );
+
+            totalSimulationCost += vmCost.getTotalCost();
+        }
+
+        System.out.println("--------------------------------------");
+
+        System.out.printf(
+                "Total Simulation Cost: $%.4f%n",
+                totalSimulationCost
+        );
+
+        System.out.println("======================================");
+
+
+
 
         // Display RAM Allocation Statistics
         System.out.println("\n========== RAM ALLOCATION ==========");
