@@ -52,6 +52,8 @@ public class App {
         Datacenter datacenter = new DatacenterSimple(
                 simulation, hostList
         );
+        // Set scheduling interval for resource utilization monitoring
+        datacenter.setSchedulingInterval(1.0);
 
         // 5. Create Broker
         DatacenterBrokerSimple broker =
@@ -171,6 +173,17 @@ public class App {
         System.out.printf(
                 "Average Execution Time: %.2f seconds%n",
                 averageExecutionTime
+        );
+
+        // 15. Calculate Total Workload
+        double totalWorkload = broker.getCloudletFinishedList()
+                .stream()
+                .mapToDouble(Cloudlet::getLength)
+                .sum();
+
+        System.out.printf(
+                "Total Workload: %.0f MI%n",
+                totalWorkload
         );
 
         // 11. Display results
