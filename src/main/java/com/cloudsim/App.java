@@ -257,10 +257,7 @@ public class App {
         double averageExecutionTime = totalExecutionTime /
                 broker.getCloudletFinishedList().size();
 
-        System.out.printf(
-                "Average Execution Time: %.2f seconds%n",
-                averageExecutionTime
-        );
+        System.out.printf("Average Cloudlet Turnaround Time: %.2f seconds%n", averageExecutionTime);
 
         // 15. Calculate Total Workload
         double totalWorkload = broker.getCloudletFinishedList()
