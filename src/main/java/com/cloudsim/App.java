@@ -116,6 +116,20 @@ public class App {
 
         System.out.println("==========================================");
 
+        // Display individual VM CPU Utilization Statistics
+        System.out.println("\n========== VM CPU UTILIZATION ==========");
+
+        for (Vm vm : vmList) {
+
+            System.out.printf(
+                    "VM %d CPU Utilization: %.2f%%%n",
+                    vm.getId(),
+                    vm.getCpuUtilizationStats().getMean() * 100
+            );
+        }
+
+        System.out.println("=========================================");
+
         // 11. Display detailed Cloudlet results
         System.out.println("\n================ DETAILED CLOUDLET RESULTS ================");
 
