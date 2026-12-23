@@ -24,88 +24,87 @@ public class App {
         // 1. Initialize simulation
         CloudSimPlus simulation = new CloudSimPlus();
 
-        // 2. Create CPU cores for Host
-        List<Pe> peList = new ArrayList<>();
+        // 2. Create Host 1
+        List<Pe> peList1 = new ArrayList<>();
 
         for (int i = 0; i < 4; i++) {
-            peList.add(new PeSimple(1000));
+            peList1.add(new PeSimple(1000));
         }
 
-        // 3. Create physical Host
-        Host host = new HostSimple(
-                8192,
-                10000,
-                1000000,
-                peList
+        Host host1 = new HostSimple(
+                8192, 10000, 1000000, peList1
         );
 
-        // 4. Create Datacenter
+        // 3. Create Host 2
+        List<Pe> peList2 = new ArrayList<>();
+
+        for (int i = 0; i < 4; i++) {
+            peList2.add(new PeSimple(1000));
+        }
+
+        Host host2 = new HostSimple(
+                8192, 10000, 1000000, peList2
+        );
+
+        // 4. Create Datacenter with two Hosts
+        List<Host> hostList = List.of(host1, host2);
+
         Datacenter datacenter = new DatacenterSimple(
-                simulation,
-                List.of(host)
+                simulation, hostList
         );
 
         // 5. Create Broker
         DatacenterBrokerSimple broker =
                 new DatacenterBrokerSimple(simulation);
 
-        // 6. Create VM 1
-        Vm vm1 = new VmSimple(1000, 2);
-        vm1.setRam(2048);
-        vm1.setBw(1000);
-        vm1.setSize(10000);
-
-        // 7. Create VM 2
-        Vm vm2 = new VmSimple(1000, 2);
-        vm2.setRam(2048);
-        vm2.setBw(1000);
-        vm2.setSize(10000);
-
-        // 8. Submit VMs to Broker
+        // 6. Create four VMs
         List<Vm> vmList = new ArrayList<>();
-        vmList.add(vm1);
-        vmList.add(vm2);
 
+        for (int i = 0; i < 4; i++) {
+
+            Vm vm = new VmSimple(1000, 2);
+
+            vm.setRam(2048);
+            vm.setBw(1000);
+            vm.setSize(10000);
+
+            vmList.add(vm);
+        }
+
+        // 7. Submit VMs to Broker
         broker.submitVmList(vmList);
 
-        // 9. Create four Cloudlets
+        // 8. Create four Cloudlets
         List<Cloudlet> cloudletList = new ArrayList<>();
 
         long[] lengths = {10000, 20000, 30000, 40000};
 
         for (long length : lengths) {
+
             Cloudlet cloudlet = new CloudletSimple(length, 1);
+
             cloudletList.add(cloudlet);
         }
 
-        // 10. Submit Cloudlets to Broker
+        // 9. Submit Cloudlets to Broker
         broker.submitCloudletList(cloudletList);
 
-        // 11. Start simulation
+        // 10. Start simulation
         simulation.start();
 
-        // 12. Display results
-        List<Cloudlet> finishedCloudlets =
-                broker.getCloudletFinishedList();
-
+        // 11. Display results
         System.out.println("\n========== SIMULATION RESULTS ==========");
-        System.out.println("VMs created: "
-                + broker.getVmCreatedList().size());
 
-        System.out.println("Cloudlets submitted: "
-                + cloudletList.size());
+        System.out.println("Datacenters: 1");
+        System.out.println("Physical Hosts: " + hostList.size());
+        System.out.println("VMs created: " +
+                broker.getVmCreatedList().size());
 
-        System.out.println("Cloudlets completed: "
-                + finishedCloudlets.size());
+        System.out.println("Cloudlets submitted: " +
+                cloudletList.size());
 
-        for (Cloudlet cloudlet : finishedCloudlets) {
-            System.out.println(
-                    "Cloudlet ID: " + cloudlet.getId()
-                    + " | VM ID: " + cloudlet.getVm().getId()
-                    + " | Length: " + cloudlet.getLength()
-                    + " MI"
-            );
-        }
+        System.out.println("Cloudlets completed: " +
+                broker.getCloudletFinishedList().size());
 
         System.out.println("========================================");
     }
