@@ -95,6 +95,40 @@ public class App {
         // 10. Start simulation
         simulation.start();
 
+        // 11. Display detailed Cloudlet results
+        System.out.println("\n================ DETAILED CLOUDLET RESULTS ================");
+
+        System.out.printf(
+                "%-12s %-12s %-8s %-15s %-12s %-12s%n",
+                "Cloudlet ID",
+                "Status",
+                "VM ID",
+                "Length (MI)",
+                "Start Time",
+                "Finish Time"
+        );
+
+        System.out.println(
+                "--------------------------------------------------------------------------"
+        );
+
+        for (Cloudlet cloudlet : broker.getCloudletFinishedList()) {
+
+            System.out.printf(
+                    "%-12d %-12s %-8d %-15d %-12.2f %-12.2f%n",
+                    cloudlet.getId(),
+                    cloudlet.getStatus(),
+                    cloudlet.getVm().getId(),
+                    cloudlet.getLength(),
+                    cloudlet.getStartTime(),
+                    cloudlet.getFinishTime()
+            );
+        }
+
+        System.out.println(
+                "================================================================"
+        );
+
         // 11. Display results
         System.out.println("\n========== SIMULATION RESULTS ==========");
 
